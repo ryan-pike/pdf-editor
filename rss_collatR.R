@@ -63,11 +63,11 @@ issn_df = as.data.frame(tribble(
   "1091-6490", "PNAS",
   "1758‑6798", "Nature Climate Change",
   "2058-7546", "Nature Energy",
-  "1873‑6777", "Energy Policy",
-  "2214‑6326", "Energy Research and Social Science"
+  #"1873-6777", "Energy Policy",
+  #"2214-6326", "Energy Research and Social Science"
 ))
 # Dates:
-start_date = lubridate::as_date(Sys.Date())-30
+start_date = lubridate::as_date(Sys.Date())-7
 finish_date = lubridate::as_date(Sys.Date())
 
 urls = paste0("https://api.crossref.org/journals/", 
