@@ -38,6 +38,16 @@ issn_df = as.data.frame(tribble(
   "0304-4130", "European Journal of Political Research",
   "0020-8833", "International Studies Quarterly",
   "1094-2939", "Annual Review of Political Science",
+  "1466-4526", "Review of International Political Economy",
+  "1559-7431", "Review of International Organizations",
+  "0140-2382", "West European Politics",
+  "1466-4429", "Journal of European Public Policy",
+  "0021-9886", "Journal of Common Market Studies",
+  "1743-8934", "Environmental Politics",
+  "1752-7457", "Climate Policy",
+  "1526-3800", "Global Environmental Politics",
+  "0261-3794", "Electoral Studies",
+  "2053‑1680", "Research and Politics",
   # --- Economics ---
   "0002-8282", "American Economic Review",
   "0012-9682", "Econometrica",
@@ -48,7 +58,13 @@ issn_df = as.data.frame(tribble(
   "0895-3309", "Journal of Economic Perspectives",
   "0034-6535", "Review of Economics and Statistics",
   "0304-4076", "Journal of Econometrics",
-  "0013-0133", "Economic Journal"
+  "0013-0133", "Economic Journal",
+  # --- General Interest ---
+  "1091-6490", "PNAS",
+  "1758‑6798", "Nature Climate Change",
+  "2058-7546", "Nature Energy",
+  "1873‑6777", "Energy Policy",
+  "2214‑6326", "Energy Research and Social Science"
 ))
 # Dates:
 start_date = lubridate::as_date(Sys.Date())-30
