@@ -12,11 +12,11 @@ wd_path = "C:/Users/rmpik/Desktop/Yale/Dissertation/RSS Feeds"
 # Check for Log:
 if("doi_log.csv" %in% list.files(path = wd_path)){
  existing_log = read.csv(file = paste0(wd_path, "/doi_log.csv"))
- cat("DOI Log Loaded.")
+ cat("DOI Log Loaded.\n")
  }else{
    existing_log = as.data.frame(tribble(~published_online, ~doi))
    write.csv(existing_log, file = paste0(wd_path, "/doi_log.csv"))
-   cat("DOI Log Created.")       
+   cat("DOI Log Created.\n")       
  }
 
 # Step 1: Read in Dataframe of ISSNs to identify journals
@@ -63,8 +63,6 @@ issn_df = as.data.frame(tribble(
   "1091-6490", "PNAS",
   "1758‑6798", "Nature Climate Change",
   "2058-7546", "Nature Energy",
-  #"1873-6777", "Energy Policy",
-  #"2214-6326", "Energy Research and Social Science"
 ))
 # Dates:
 start_date = lubridate::as_date(Sys.Date())-7
@@ -111,13 +109,14 @@ df = do.call(rbind, journal_entries) %>%
   filter(!(doi %in% existing_log$doi))
 
 # Add New Entries into the log: 
-write.csv(file = paste0(wd_path, "/doi_log.csv"), x = df[,c("published_online", "doi")],
-          append = T)
+write.table(file = paste0(wd_path, "/doi_log.csv"), x = df[,c("published_online", "doi")],
+          append = T,col.names = F)
 
 # Build Markdown:
 
 # Set up link structure for markdown file:
 df = df %>% 
-  mutate(title = paste0("[", title, "](", doi, ")")) %>% 
+  mutate(title = gsub(pattern = "\r?\n", "", x = title),
+         title = paste0("[", title, "](", doi, ")")) %>% 
   select(title, authors, journal, published_online)
 writeLines(kable(df, format = "markdown"), paste0(wd_path, "/RSS-Digest ", finish_date, ".md"))
